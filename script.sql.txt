@@ -1,12 +1,11 @@
--- Crear la base de datos
-CREATE DATABASE IF NOT EXISTS biblioteca;
+DROP DATABASE IF EXISTS biblioteca;
 
--- Seleccionar la base de datos
+CREATE DATABASE biblioteca;
+
 USE biblioteca;
 
--- Tabla de libros
 CREATE TABLE libros (
-    id_libro INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     titulo VARCHAR(100) NOT NULL,
     autor VARCHAR(100) NOT NULL,
     editorial VARCHAR(100),
@@ -14,27 +13,22 @@ CREATE TABLE libros (
     cantidad INT NOT NULL
 );
 
--- Tabla de usuarios
 CREATE TABLE usuarios (
-    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(50) NOT NULL,
     apellido VARCHAR(50) NOT NULL,
     telefono VARCHAR(20),
     correo VARCHAR(100)
 );
 
--- Tabla de prestamos
 CREATE TABLE prestamos (
-    id_prestamo INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     id_libro INT NOT NULL,
     id_usuario INT NOT NULL,
     fecha_prestamo DATE NOT NULL,
     fecha_devolucion DATE,
     estado VARCHAR(20) NOT NULL,
 
-    FOREIGN KEY (id_libro)
-        REFERENCES libros(id_libro),
-
-    FOREIGN KEY (id_usuario)
-        REFERENCES usuarios(id_usuario)
+    FOREIGN KEY (id_libro) REFERENCES libros(id),
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id)
 );
